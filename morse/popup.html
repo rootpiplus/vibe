@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morse Input</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Morse Code Input</h1>
+      <div class="header-btns">
+        <button id="dict-btn" class="dict-btn">Manual</button>
+        <button id="settings-btn" class="settings-btn">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Settings Overlay -->
+    <div id="settings-overlay" class="overlay hidden">
+      <div class="overlay-content">
+        <div class="overlay-header">
+          <h2>Settings</h2>
+          <button id="close-settings-btn" class="close-btn">&times;</button>
+        </div>
+        <div class="settings-body">
+          <div class="setting-item toggle-row">
+            <span>Dark Mode</span>
+            <label class="switch">
+              <input type="checkbox" id="dark-mode-toggle">
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <div class="setting-item toggle-row">
+            <span>Enable Sound</span>
+            <label class="switch">
+              <input type="checkbox" id="sound-toggle">
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <div class="setting-item toggle-row">
+            <span>Uppercase Output</span>
+            <label class="switch">
+              <input type="checkbox" id="uppercase-toggle">
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <div class="setting-item">
+            <label for="sound-type">Sound Type</label>
+            <select id="sound-type" class="custom-select">
+              <option value="sine">Pure (Sine)</option>
+              <option value="square">Retro (Square)</option>
+              <option value="triangle">Soft (Triangle)</option>
+              <option value="sawtooth">Sharp (Sawtooth)</option>
+              <option value="custom">Custom (.ogg)</option>
+            </select>
+            <div id="custom-file-container" class="custom-file-area hidden">
+              <button id="upload-btn" class="secondary-btn small-btn">Upload .ogg</button>
+              <input type="file" id="sound-file-input" accept=".ogg" style="display: none;">
+              <span id="file-name" class="file-name">No file chosen</span>
+            </div>
+          </div>
+          <div class="setting-item">
+            <label for="threshold-range">Dash Threshold: <span id="threshold-val">150</span>ms</label>
+            <input type="range" id="threshold-range" min="50" max="500" step="10" value="150">
+            <p class="setting-desc">Taps longer than this will be a Dash (-).</p>
+          </div>
+          <div class="setting-item">
+            <label for="timeout-range">Auto-Convert: <span id="timeout-val">1000</span>ms</label>
+            <input type="range" id="timeout-range" min="300" max="3000" step="100" value="1000">
+            <p class="setting-desc">Wait time before auto-converting.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dictionary View Overlay -->
+    <div id="dictionary-overlay" class="overlay hidden">
+      <div class="overlay-content">
+        <div class="overlay-header">
+          <h2>Morse Dictionary</h2>
+          <button id="close-dict-btn" class="close-btn">&times;</button>
+        </div>
+        <div id="dict-grid" class="dict-grid"></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="mode-selector">
+        <label><input type="radio" name="mode" value="buttons" checked> Buttons</label>
+        <label><input type="radio" name="mode" value="tap"> Tap Duration</label>
+      </div>
+    </div>
+
+    <div class="preview">
+      <div class="morse-seq" id="morse-seq">&nbsp;</div>
+      <div class="result-text" id="result-text" placeholder="Your message will appear here..."></div>
+    </div>
+
+    <div class="input-area">
+      <div id="button-mode-area" class="input-method">
+        <button id="dot-btn" class="input-btn dot">.</button>
+        <button id="dash-btn" class="input-btn dash">-</button>
+      </div>
+      <div id="tap-mode-area" class="input-method hidden">
+        <button id="tap-btn" class="tap-btn">Hold for Tap</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <div class="bottom-actions">
+        <button id="space-btn" class="secondary-btn">Next Char</button>
+        <button id="word-space-btn" class="secondary-btn">Next Word</button>
+      </div>
+
+      <!-- Segmented Group 1: Backspace | Clear All -->
+      <div class="split-group">
+        <button id="backspace-btn" class="split-item left">Backspace</button>
+        <button id="clear-btn" class="split-item right danger-text">Clear All</button>
+      </div>
+
+      <!-- Segmented Group 2: Copy | Selection -->
+      <div class="split-group">
+        <button id="copy-btn" class="split-item left">Copy</button>
+        <button id="convert-selection-btn" class="split-item right">Selection</button>
+      </div>
+
+      <button id="inject-btn" class="primary-btn">Insert to Page</button>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

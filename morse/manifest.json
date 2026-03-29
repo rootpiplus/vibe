@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Morse Input Extension",
+  "version": "1.0",
+  "description": "Enter Morse code to type text into web pages.",
+  "permissions": ["activeTab", "scripting", "sidePanel", "storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Open Morse Input"
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "icons": {
+    "16": "icons/icon.svg",
+    "48": "icons/icon.svg",
+    "128": "icons/icon.svg"
+  }
+}
